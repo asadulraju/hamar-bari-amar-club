@@ -115,10 +115,19 @@ footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:
  <div class="line"></div>
  <div class="tabs"><button id="memberTab" class="active" onclick="showForm('member')">সদস্য প্রোফাইল</button><button id="sellerTab" class="secondary" onclick="showForm('seller')">দোকান প্রোফাইল</button><button id="loginTab" class="secondary" onclick="showForm('login')">লগইন নমুনা</button></div>
  <div id="memberForm">
-  <p class="muted">নমুনা সদস্য প্রোফাইল — বাস্তবে মোবাইল ও ইমেইল যাচাই এবং নিরাপদ লগইন প্রয়োজন।</p>
-  <form onsubmit="demoSubmit(event,'memberMsg','সদস্য প্রোফাইলের নমুনা তৈরি হয়েছে। কোনো তথ্য সংরক্ষণ বা পাঠানো হয়নি।')">
-   <div class="formgrid"><input required placeholder="নমুনা নাম"><input required placeholder="মোবাইল (বাস্তব নম্বর নয়)"><input type="email" placeholder="ইমেইল (নমুনা)"><select required><option value="">অ্যাকাউন্টের ধরন</option><option>সাধারণ সদস্য / ক্রেতা</option><option>কৃষক / উৎপাদক</option><option>দোকানদার / বিক্রেতা</option><option>সেবা প্রদানকারী</option></select></div><button>প্রোফাইল নমুনা দেখুন</button>
-  </form><div id="memberMsg"></div>
+  <p class="info"><b>সদস্য হওয়ার আগ্রহপত্র — প্রাথমিক খসড়া</b><br>এখানে জাতীয় পরিচয়পত্র, জন্মতারিখ, পূর্ণ ঠিকানা, ফোন নম্বর বা পাসওয়ার্ড দেবেন না। ফর্মটি কোনো তথ্য সার্ভারে পাঠায় বা সংরক্ষণ করে না।</p>
+  <form onsubmit="prepareMemberApplication(event)">
+   <div class="formgrid">
+    <input id="memberName" required maxlength="60" placeholder="নাম (আবেদনকারীর সম্মতিতে)">
+    <input id="memberArea" required maxlength="80" placeholder="গ্রাম / ইউনিয়ন / ওয়ার্ড">
+    <select id="memberType" required><option value="">সদস্যের ধরন নির্বাচন</option><option>সাধারণ সদস্য / স্বেচ্ছাসেবক</option><option>কৃষক / উৎপাদক</option><option>শিক্ষার্থী / দক্ষতা-শিক্ষার্থী</option><option>উদ্যোক্তা / ব্যবসায়ী</option><option>সেবা প্রদানকারী</option></select>
+    <select id="memberBranch" required><option value="">কোন শাখায় যুক্ত হতে চান?</option><option>কৃষক সম্প্রসারণ প্রকল্প</option><option>ব্যবসা ও মার্কেট প্লাস শাখা</option><option>শিক্ষা ও দক্ষতা উন্নয়ন শাখা</option><option>সামাজিক উন্নয়ন শাখা</option><option>অন্যান্য সম্প্রসারণ প্রকল্প</option></select>
+   </div>
+   <textarea id="memberInterest" rows="3" maxlength="300" placeholder="কীভাবে সহযোগিতা করতে চান? (ঐচ্ছিক)"></textarea>
+   <label style="display:flex;gap:9px;align-items:flex-start;margin:10px 0;font-size:13px"><input id="memberConsent" type="checkbox" required style="width:auto;margin-top:3px">আমি স্বেচ্ছায় এই আগ্রহপত্র তৈরি করছি এবং বুঝেছি যে এটি এখনো আনুষ্ঠানিক সদস্যপদ নয়।</label>
+   <button type="submit">আগ্রহপত্র তৈরি করুন</button>
+  </form>
+  <div id="memberMsg" aria-live="polite"></div>
  </div>
  <div id="sellerForm" class="hidden">
   <p class="muted">বিক্রেতার দোকান প্রোফাইল — প্রতিটি বিক্রেতা নিজস্ব দোকানের নাম বেছে নিতে পারবেন।</p>
@@ -468,7 +477,23 @@ function adjustStock(){
 }
 function setStockThreshold(){const p=products.find(x=>x.id===document.getElementById('stockProduct').value),v=Number(document.getElementById('stockMin').value),msg=document.getElementById('stockMsg');if(!p||!Number.isInteger(v)||v<0){msg.textContent='পণ্য নির্বাচন করে শূন্য বা তার বেশি পূর্ণসংখ্যা দিন।';return;}p.minStock=v;save();renderStockAlerts();renderStockManager();msg.textContent='এই পণ্যের সতর্কতার সীমা সংরক্ষণ হয়েছে।';}
 function showForm(which){['member','seller','login'].forEach(k=>{document.getElementById(k+'Form').classList.toggle('hidden',k!==which);let b=document.getElementById(k+'Tab');b.classList.toggle('active',k===which);b.classList.toggle('secondary',k!==which);});}
-function demoSubmit(e,id,msg){e.preventDefault();document.getElementById(id).innerHTML='<div class="good">'+msg+'</div>';e.target.reset();}
+function prepareMemberApplication(e){
+ e.preventDefault();
+ const name=document.getElementById('memberName').value.trim();
+ const area=document.getElementById('memberArea').value.trim();
+ const type=document.getElementById('memberType').value;
+ const branch=document.getElementById('memberBranch').value;
+ const interest=document.getElementById('memberInterest').value.trim();
+ if(!document.getElementById('memberConsent').checked)return;
+ const lines=['হামার বাড়ী আমার ক্লাব','সদস্য হওয়ার আগ্রহপত্র — প্রাথমিক খসড়া','নাম: '+name,'এলাকা: '+area,'সদস্যের ধরন: '+type,'আগ্রহের শাখা: '+branch,'সহযোগিতার ইচ্ছা: '+(interest||'উল্লেখ নেই'),'','অবস্থা: আনুষ্ঠানিক সদস্যপদ নয়; যাচাই ও অনুমোদন বাকি।'];
+ const out=document.getElementById('memberMsg');
+ out.textContent=lines.join('\\n');
+ const copy=document.createElement('button');copy.type='button';copy.className='secondary';copy.textContent='আগ্রহপত্রের লেখা কপি করুন';
+ copy.onclick=()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines.join('\\n')).then(()=>{copy.textContent='কপি হয়েছে';}).catch(()=>{copy.textContent='কপি হয়নি — লেখা হাতে নিন';});}else{copy.textContent='এই ফোনে কপি সুবিধা নেই — লেখা হাতে নিন';}};
+ out.appendChild(document.createElement('div')).className='line';
+ out.appendChild(copy);
+ const note=document.createElement('p');note.className='notice';note.textContent='এই লেখা শুধু আপনার পর্দায় তৈরি হয়েছে। কোথাও জমা হয়নি, কোনো সদস্য নম্বর দেওয়া হয়নি। আনুষ্ঠানিক আবেদন করতে কেন্দ্রীয় পরিচালনা পরিষদের নির্ধারিত যোগাযোগ ও যাচাই প্রক্রিয়া অনুসরণ করতে হবে।';out.appendChild(note);
+}\nfunction demoSubmit(e,id,msg){e.preventDefault();document.getElementById(id).innerHTML='<div class="good">'+msg+'</div>';e.target.reset();}
 function renderShops(){const el=document.getElementById('shopList');if(!el)return;el.innerHTML=shops.map(x=>`<div class="card"><div class="emoji">🏪</div><h3>${safe(x.name)}</h3><p class="muted">${safe(x.type)} · ${safe(x.about||'ডেমো দোকান')}</p><p class="muted">ডেলিভারি: ${safe(x.delivery||'তথ্য দেওয়া হয়নি')}</p><span class="status">যাচাই হয়নি</span></div>`).join('');}
 function createShop(e){e.preventDefault();let shop={id:'shop-'+Date.now(),name:document.getElementById('shopName').value.trim(),seller:document.getElementById('sellerName').value.trim(),type:document.getElementById('shopType').value,delivery:document.getElementById('delivery').value,about:document.getElementById('shopAbout').value.trim()};if(!shop.name)return;shops.unshift(shop);save();renderShops();document.getElementById('sellerMsg').innerHTML='<div class="good">দোকানের নমুনা প্রোফাইল এই ব্রাউজারে সংরক্ষিত হয়েছে। বাস্তবে যাচাই ছাড়া দোকান অনুমোদিত হবে না।</div>';e.target.reset();}
 function addProduct(e){e.preventDefault();let p={id:'local-'+Date.now(),name:document.getElementById('newName').value.trim(),price:Number(document.getElementById('newPrice').value),category:document.getElementById('newCategory').value,unit:document.getElementById('newUnit').value.trim(),stock:Number(document.getElementById('newStock').value),minStock:5,custom:true};if(!p.name||p.price<1||!p.category)return;products.unshift(p);save();renderProducts();renderStockAlerts();renderStockManager();document.getElementById('productMsg').innerHTML='<div class="good">ডেমো পণ্য যোগ হয়েছে; শুধু এই ব্রাউজারে দেখা যাবে।</div>';e.target.reset();}
