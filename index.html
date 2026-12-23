@@ -89,8 +89,25 @@ footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:
 </section>
 
 <section id="products">
- <div class="row between"><h2>পণ্য ও বিভাগ</h2><span class="muted">সব মূল্য নমুনা</span></div>
- <div class="search"><input id="searchBox" placeholder="পণ্য খুঁজুন — যেমন আলু, ঝুড়ি, চেয়ার"><select id="category"><option value="">সব বিভাগ</option><option>কৃষি ও খাদ্যপণ্য</option><option>দোকান/খুচরা পণ্য</option><option>উৎপাদন/হস্তশিল্প</option><option>সেবা</option></select><button onclick="renderProducts()">খুঁজুন</button></div>
+ <div class="row between"><h2>ব্যবসা ও মার্কেট প্লাস — চাল ও ডাল</h2><span class="muted">প্রাথমিক বাজার ক্যাটালগ</span></div>
+ <div class="info"><b>বাজারদর নীতি:</b> নিচের মাঝারি মানের চালের দরটি আপাতত হিসাব ও ক্যাটালগ সাজানোর জন্য প্রাথমিক নির্দেশক দর। এটি মোস্তফির বাজারের যাচাইকৃত আজকের দর বা প্রতিষ্ঠানের চূড়ান্ত বিক্রয়মূল্য নয়। স্থানীয় পাইকারি ও খুচরা দর যাচাই করে নিয়মিত হালনাগাদ করতে হবে।</div>
+ <div class="card">
+  <h3>🍚 মাঝারি মানের চাল — প্রাথমিক নির্দেশক দর</h3>
+  <p><b>প্রতি কেজি: ৳৫৮</b> <span class="status">যাচাই বাকি</span></p>
+  <div style="overflow-x:auto"><table><thead><tr><th>প্যাকেট/বস্তা</th><th>হিসাব</th><th>প্রাথমিক মূল্য</th></tr></thead><tbody>
+   <tr><td>২৫ কেজি</td><td>২৫ × ৳৫৮</td><td><b>৳১,৪৫০</b></td></tr>
+   <tr><td>৫০ কেজি</td><td>৫০ × ৳৫৮</td><td><b>৳২,৯০০</b></td></tr>
+  </tbody></table></div>
+  <p class="muted">মোটর সেকনসহ চালের প্রতিটি জাত, মান ও উৎস আলাদাভাবে যাচাই করে পণ্য হিসেবে যুক্ত হবে। একই নামের সব চালের দাম এক ধরে নেওয়া হবে না।</p>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card"><h3>🌾 চালের ক্যাটাগরি</h3><p class="muted">মোটর সেকন ও অন্যান্য স্থানীয় জাত — জাত, মান, উৎপাদন/উৎস এবং মজুত যাচাইসাপেক্ষে।</p></div>
+  <div class="card"><h3>🫘 ডালের ক্যাটাগরি</h3><p class="muted">মসুর, মুগ, ছোলা ও অন্যান্য ডাল — প্রতিটি ধরন আলাদা পণ্য ও আলাদা বাজারদরে তালিকাভুক্ত হবে।</p></div>
+ </div>
+ <div class="notice"><b>লেনদেন সংক্রান্ত সতর্কতা:</b> এই ওয়েবসাইট বর্তমানে তথ্য প্রদর্শনের ডেমো। এখানে অর্ডার, পেমেন্ট বা বিক্রেতার তথ্য বাস্তব সার্ভারে জমা হয় না। যাচাই না হওয়া দাম দেখে অগ্রিম টাকা দেবেন না।</div>
+ <div class="line"></div>
+ <h3>অন্যান্য পণ্য ও বিভাগ</h3>
+ <div class="search"><input id="searchBox" placeholder="পণ্য খুঁজুন"><select id="category"><option value="">সব বিভাগ</option><option>কৃষি ও খাদ্যপণ্য</option><option>দোকান/খুচরা পণ্য</option><option>উৎপাদন/হস্তশিল্প</option><option>সেবা</option></select><button onclick="renderProducts()">খুঁজুন</button></div>
  <div class="grid" id="productList"></div><p id="productStatus" class="muted" aria-live="polite"></p>
 </section>
 
