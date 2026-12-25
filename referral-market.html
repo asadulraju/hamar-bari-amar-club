@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174b3b">
+<title>HBAC Referral Market — হামার বাড়ী আমার ক্লাব</title>
+<style>
+:root{--g:#174b3b;--g2:#24664f;--gold:#e7c875;--paper:#f5f7f4;--ink:#17231e;--muted:#607168;--line:#dfe7e1;--white:#fff;--warn:#fff5d8;--blue:#eaf1fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--g);color:white;padding:17px max(14px,calc((100% - 900px)/2))}.brand{font-size:22px;font-weight:800}.tag{color:var(--gold);font-size:13px;margin-top:4px}
+main{max-width:900px;margin:auto;padding:16px}.panel,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:13px 0}
+h1,h2{color:var(--g)}h1{font-size:clamp(23px,5vw,32px)}h2{font-size:19px;margin-top:0}
+p{line-height:1.6}.muted{color:var(--muted);font-size:13px}.notice,.good,.info{padding:12px;border-radius:10px;margin:10px 0;font-size:13px;line-height:1.6}.notice{background:var(--warn);color:#604b12}.good{background:#e8f4ec;color:#20543b}.info{background:var(--blue);color:#28466d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-weight:650;font-size:14px;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbd5ce;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--g);color:white;font:inherit;margin-top:12px}button.secondary{background:#e5eee8;color:var(--g);border:1px solid #b9cbbf}
+.result{font-size:28px;font-weight:800;color:var(--g)}.small{font-size:12px;color:var(--muted)}a{color:var(--g)}footer{text-align:center;background:#163c31;color:white;padding:18px;margin-top:25px}
+</style>
+</head>
+<body>
+<header><div class="brand">হামার বাড়ী আমার ক্লাব</div><div class="tag">সবার আগে বাংলাদেশ · নিজের এলাকা, নিজের উদ্যোগ, সবার উন্নয়ন</div></header>
+<main>
+<p><a href="index.html">← মূল ওয়েবসাইটে ফিরে যান</a></p>
+<section class="panel">
+<span class="small">Business & Market Plus</span>
+<h1>HBAC Referral Market</h1>
+<p>চাল ও ডালের প্রকৃত বিক্রির সঙ্গে যুক্ত পরিচিতি-ভিত্তিক রেফারেল হিসাবের প্রাথমিক ক্যালকুলেটর।</p>
+<div class="notice"><b>এটি পরীক্ষামূলক হিসাবের পাতা, বাস্তব কমিশন/পেমেন্ট ব্যবস্থা নয়।</b> তথ্য এই পেজে সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। এখানে ক্রেতার নাম, ফোন, ঠিকানা, বিকাশ/নগদ নম্বর, OTP বা পরিচয়পত্র লিখবেন না। বাস্তব সদস্য নিবন্ধন, অর্ডার যাচাই, কমিশন অনুমোদন ও পেমেন্টের জন্য নিরাপদ সার্ভার, দায়িত্বপ্রাপ্ত প্রশাসক এবং লিখিত নীতিমালা তৈরি করতে হবে।</div>
+</section>
+<section class="panel">
+<h2>বিক্রিভিত্তিক কমিশন ক্যালকুলেটর</h2>
+<div class="grid">
+<div><label for="product">পণ্যের ধরন</label><select id="product"><option>চাল</option><option>ডাল</option></select></div>
+<div><label for="code">রেফারেল কোড (ঐচ্ছিক)</label><input id="code" maxlength="24" placeholder="যেমন HBAC-001"></div>
+<div><label for="sale">সম্পন্ন বিক্রির মূল্য (৳)</label><input id="sale" type="number" min="0" step="0.01" placeholder="যেমন 2900"></div>
+<div><label for="rate">অনুমোদিত কমিশন হার (%)</label><input id="rate" type="number" min="0" max="100" step="0.01" placeholder="প্রশাসক হার নির্ধারণ করবেন"></div>
+</div>
+<button type="button" onclick="calculate()">হিসাব দেখুন</button>
+<button type="button" class="secondary" onclick="resetCalc()">মুছুন</button>
+<div id="result" class="info" aria-live="polite">বিক্রির মূল্য ও অনুমোদিত হার লিখে হিসাব দেখুন।</div>
+</section>
+<section class="grid">
+<div class="card"><h2>কমিশন পাওয়ার শর্ত</h2><ul><li>বাস্তব পণ্য বিক্রি সম্পন্ন হতে হবে।</li><li>বিক্রির মূল্য ও পণ্য সরবরাহ যাচাই করতে হবে।</li><li>ফেরত/বাতিল বিক্রিতে কমিশন প্রযোজ্য হবে না।</li><li>হার আগে লিখিতভাবে অনুমোদন করতে হবে।</li></ul></div>
+<div class="card"><h2>সদস্যের সুরক্ষা</h2><ul><li>যোগদানের জন্য কোনো ফি নয়।</li><li>শুধু সদস্য আনলেই কমিশন নয়।</li><li>কাউকে অগ্রিম টাকা দিতে বলা যাবে না।</li><li>কমিশন, বিক্রয় ও পেমেন্টের রেকর্ড মিলিয়ে দেখা হবে।</li></ul></div>
+</section>
+<section class="panel">
+<h2>বাস্তব চালুর আগে বাকি কাজ</h2>
+<ol><li>প্রতিটি চাল ও ডালের ধরন, মান, মজুত ও বিক্রয়মূল্য যাচাই।</li><li>কমিশনের হার ও হিসাবের ভিত্তি লিখিতভাবে অনুমোদন।</li><li>রেফারেল কাকে দেওয়া হবে এবং এক বিক্রিতে একাধিক দাবি হলে কী হবে—নীতি নির্ধারণ।</li><li>সার্ভারভিত্তিক লগইন, ভূমিকা-নিয়ন্ত্রণ ও ব্যাকআপ তৈরি।</li><li>প্রকৃত অর্ডার, সরবরাহ, ফেরত ও কমিশন প্রশাসকের যাচাইয়ের পর চালু।</li></ol>
+<p class="muted">কমিশনের হার এখনো নির্ধারিত নয়; তাই কোনো নির্দিষ্ট হার বা আয় নিশ্চিত করে দেখানো হচ্ছে না।</p>
+</section>
+</main>
+<footer>হামার বাড়ী আমার ক্লাব · Business & Market Plus</footer>
+<script>
+function calculate(){
+ const sale=Number(document.getElementById('sale').value), rate=Number(document.getElementById('rate').value);
+ const code=document.getElementById('code').value.trim(), product=document.getElementById('product').value;
+ const out=document.getElementById('result');
+ if(!Number.isFinite(sale)||sale<=0||!Number.isFinite(rate)||rate<0||rate>100){out.textContent='সঠিক বিক্রির মূল্য এবং ০–১০০% এর মধ্যে অনুমোদিত কমিশন হার দিন।';return;}
+ const commission=sale*rate/100;
+ out.innerHTML='<b>পরীক্ষামূলক হিসাব</b><br>পণ্য: '+product+'<br>রেফারেল কোড: '+(code||'দেওয়া হয়নি')+'<br>বিক্রির মূল্য: ৳'+sale.toFixed(2)+'<br>কমিশন হার: '+rate.toFixed(2)+'%<div class="result">৳'+commission.toFixed(2)+'</div><span class="small">এটি কেবল গাণিতিক অনুমান; বিক্রি, কমিশন বা পাওনা হিসেবে গণ্য নয়।</span>';
+}
+function resetCalc(){document.getElementById('code').value='';document.getElementById('sale').value='';document.getElementById('rate').value='';document.getElementById('result').textContent='বিক্রির মূল্য ও অনুমোদিত হার লিখে হিসাব দেখুন।';}
+</script>
+</body></html>
