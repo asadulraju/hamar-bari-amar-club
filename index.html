@@ -58,6 +58,7 @@ footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:
 @media print{body.print-meeting header,body.print-meeting footer,body.print-meeting main>section:not(#realstart),body.print-meeting #realstart>*:not(#meetingSheet){display:none!important}body.print-meeting main{padding:0;max-width:none}body.print-meeting #realstart{margin:0}body.print-meeting #meetingSheet{display:block!important;border:0;padding:0;margin:0}body.print-meeting #meetingSheet .muted{font-size:11px;color:#333}}
 .print-title{font-size:18px;text-align:center;border-bottom:1px solid #777;padding-bottom:8px}
 
+@media print{body.print-activity header,body.print-activity footer,body.print-activity main>section:not(#activity-register){display:none!important}body.print-activity main{padding:0;max-width:none}body.print-activity #activity-register{display:block!important;margin:0;border:0}body.print-activity #activityRegisterPrint{display:block!important;border:0;padding:0;margin:0}body.print-activity #activityRegisterPrint table{font-size:9px}body.print-activity #activityRegisterPrint th,body.print-activity #activityRegisterPrint td{padding:5px}body.print-activity #activity-register .muted{font-size:10px;color:#333}}
 @media print{body.print-governance header,body.print-governance footer,body.print-governance main>section:not(#governanceSheet){display:none!important}body.print-governance main{padding:0;max-width:none}body.print-governance #governanceSheet{display:block!important;margin:0;border:0}body.print-governance #governanceSheet .card{break-inside:avoid}}
 
 /* Clear, touch-friendly contact actions */
@@ -95,7 +96,7 @@ button{transition:background-color .18s ease,transform .18s ease}
 <body>
 <header>
  <div class="top"><div><div class="brand">হামার বাড়ী আমার ক্লাব</div><div class="tag">আগে নিজের এলাকায় কাজ, পরে ধাপে ধাপে সম্প্রসারণ</div></div><span class="pill">কেন্দ্রীয় প্ল্যাটফর্ম — সংস্করণ ২৪</span></div>
- <nav><a href="#home">হোম</a><a href="#project">প্রকল্প কাঠামো</a><a href="#operating-system">নিয়ম ও বাস্তব পরিচালনা</a><a href="#products">পণ্য</a><a href="referral-market.html">রেফারেল মার্কেট</a><a href="#shops">দোকান</a><a href="#accounts">অ্যাকাউন্ট</a><a href="#membership">সদস্যপদ প্রক্রিয়া</a><a href="#orders">অর্ডার</a><a href="#policy">নীতি</a><a href="#stock">মজুত</a><a href="#teesta">তিস্তা ও পরিবেশ</a><a href="#verify">তথ্য যাচাই</a><a href="#community">স্থানীয় সমস্যা</a><a href="#farmers">কৃষক ও উদ্যোক্তা</a><a href="#learning">শিক্ষা ও দক্ষতা</a><a href="#realstart">বাস্তব শুরু</a><a href="#meetingSheet">প্রথম সভার কার্যপত্র</a><a href="#fieldSheet">মাঠকাজের ছক</a><a href="#governanceSheet">প্রাথমিক পরিচালনা নীতিমালা</a><a href="#contact">যোগাযোগ</a><a href="#progress">কাজের অগ্রগতি</a><a href="#changes">পরিবর্তনের ইতিহাস</a><a href="#admin">প্রশাসন</a></nav>
+ <nav><a href="#home">হোম</a><a href="#project">প্রকল্প কাঠামো</a><a href="#operating-system">নিয়ম ও বাস্তব পরিচালনা</a><a href="#activity-register">কাজের রেজিস্টার</a><a href="#products">পণ্য</a><a href="referral-market.html">রেফারেল মার্কেট</a><a href="#shops">দোকান</a><a href="#accounts">অ্যাকাউন্ট</a><a href="#membership">সদস্যপদ প্রক্রিয়া</a><a href="#orders">অর্ডার</a><a href="#policy">নীতি</a><a href="#stock">মজুত</a><a href="#teesta">তিস্তা ও পরিবেশ</a><a href="#verify">তথ্য যাচাই</a><a href="#community">স্থানীয় সমস্যা</a><a href="#farmers">কৃষক ও উদ্যোক্তা</a><a href="#learning">শিক্ষা ও দক্ষতা</a><a href="#realstart">বাস্তব শুরু</a><a href="#meetingSheet">প্রথম সভার কার্যপত্র</a><a href="#fieldSheet">মাঠকাজের ছক</a><a href="#governanceSheet">প্রাথমিক পরিচালনা নীতিমালা</a><a href="#contact">যোগাযোগ</a><a href="#progress">কাজের অগ্রগতি</a><a href="#changes">পরিবর্তনের ইতিহাস</a><a href="#admin">প্রশাসন</a></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -176,6 +177,29 @@ button{transition:background-color .18s ease,transform .18s ease}
  <p><b>প্রস্তাবিত → যাচাইাধীন → সভায় অনুমোদিত → চলমান → সম্পন্ন / স্থগিত / বাতিল</b></p>
  <p class="muted">প্রতিটি কাজের সঙ্গে দায়িত্বপ্রাপ্ত ভূমিকা, সিদ্ধান্তের তারিখ, সময়সীমা, প্রমাণ/নথির অবস্থান এবং পরবর্তী পর্যালোচনার তারিখ লিখতে হবে। ব্যক্তিগত তথ্য প্রকাশ্য ওয়েবসাইটে রাখা যাবে না।</p>
  <div class="notice"><b>বাস্তবায়নের সীমা:</b> এই ওয়েবসাইট এখন পরিচিতি ও নির্দেশিকা। এখানে থাকা ডেমো ফর্ম/অর্ডার বাস্তবে জমা হয় না। সরকারি নিবন্ধন, ব্যাংক হিসাব, অনুমোদন বা লাইসেন্স সম্পন্ন হয়েছে—এমন দাবি করা যাবে না, যতক্ষণ সংশ্লিষ্ট কর্তৃপক্ষের লিখিত প্রমাণ নেই।</div>
+</section>
+
+<section id="activity-register" class="panel">
+ <h2>পাঁচ শাখার বাস্তব কাজের রেজিস্টার</h2>
+ <p class="muted">সভায় অনুমোদিত কাজের অগ্রগতি কাগজে লিখে রাখার জন্য। এই ছক ওয়েবসাইটে তথ্য জমা করে না। ব্যক্তিগত পরিচয়পত্র, ফোন নম্বর, পূর্ণ ঠিকানা বা গোপন তথ্য লিখবেন না।</p>
+ <div class="info"><b>ব্যবহারের নিয়ম:</b> প্রতিটি কাজের জন্য একটি সারি। কাজ শুরুর আগে সিদ্ধান্ত ও দায়িত্ব লিখুন; কাজ শেষে ফলাফল/প্রমাণ এবং পরবর্তী করণীয় লিখুন। কাজটি সভায় অনুমোদিত না হলে “প্রস্তাবিত” অবস্থায় রাখুন।</div>
+ <div class="card" id="activityRegisterPrint">
+  <p class="print-title"><b>হামার বাড়ী আমার ক্লাব — কার্যক্রম রেজিস্টার</b></p>
+  <p>রেজিস্টার নম্বর: ____________________ &nbsp; সময়কাল: ____________________</p>
+  <p>সভায় অনুমোদনের তারিখ: ____________________ &nbsp; নথি রক্ষকের দায়িত্ব: ____________________</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>ক্রম</th><th>শাখা</th><th>কাজ/লক্ষ্য</th><th>দায়িত্বের ভূমিকা</th><th>অবস্থা</th><th>সময়সীমা</th><th>ফলাফল/প্রমাণ ও পরবর্তী কাজ</th></tr></thead><tbody>
+   <tr><td>১</td><td>কৃষক</td><td style="height:58px"></td><td></td><td>□ প্রস্তাবিত □ যাচাই □ অনুমোদিত □ চলমান □ সম্পন্ন □ স্থগিত</td><td></td><td></td></tr>
+   <tr><td>২</td><td>ব্যবসা</td><td style="height:58px"></td><td></td><td>□ প্রস্তাবিত □ যাচাই □ অনুমোদিত □ চলমান □ সম্পন্ন □ স্থগিত</td><td></td><td></td></tr>
+   <tr><td>৩</td><td>শিক্ষা</td><td style="height:58px"></td><td></td><td>□ প্রস্তাবিত □ যাচাই □ অনুমোদিত □ চলমান □ সম্পন্ন □ স্থগিত</td><td></td><td></td></tr>
+   <tr><td>৪</td><td>সামাজিক</td><td style="height:58px"></td><td></td><td>□ প্রস্তাবিত □ যাচাই □ অনুমোদিত □ চলমান □ সম্পন্ন □ স্থগিত</td><td></td><td></td></tr>
+   <tr><td>৫</td><td>অন্যান্য</td><td style="height:58px"></td><td></td><td>□ প্রস্তাবিত □ যাচাই □ অনুমোদিত □ চলমান □ সম্পন্ন □ স্থগিত</td><td></td><td></td></tr>
+  </tbody></table></div>
+  <p>পর্যালোচনার তারিখ: ____________________ &nbsp; সভার সিদ্ধান্ত/নোট নম্বর: ____________________</p>
+  <p>যাচাইকারীর ভূমিকা: ____________________ &nbsp; নথি রক্ষকের স্বাক্ষর: ____________________</p>
+  <p class="muted">গোপনীয়তা: এই রেজিস্টারে সদস্য/কৃষকের ব্যক্তিগত তথ্য লিখবেন না। প্রয়োজনীয় ব্যক্তিগত তালিকা সম্মতি নিয়ে আলাদা নিরাপদ রেজিস্টারে রাখুন।</p>
+ </div>
+ <div class="row"><button type="button" onclick="printActivityRegister()">রেজিস্টার প্রিন্ট / PDF করুন</button></div>
+ <p class="muted">প্রিন্ট সুবিধা না থাকলে একই শিরোনাম খাতায় লিখে ব্যবহার করুন। একটি কপি নথি রক্ষকের কাছে থাকবে; সভায় পর্যালোচনার সময় হালনাগাদ করতে হবে।</p>
 </section>
 
 <section id="products">
@@ -781,6 +805,7 @@ function updateDataStatus(){
  const el=document.getElementById('dataStatus');if(!el)return;
  el.textContent='এই ব্রাউজারে সংরক্ষিত ডেমো: '+products.length.toLocaleString('bn-BD')+'টি পণ্য · '+orders.length.toLocaleString('bn-BD')+'টি অর্ডার · '+stockMoves.length.toLocaleString('bn-BD')+'টি মজুত পরিবর্তন · '+communityRecords.length.toLocaleString('bn-BD')+'টি প্রকল্প রেকর্ড।';
 }
+function printActivityRegister(){document.body.classList.add("print-activity");window.addEventListener("afterprint",()=>document.body.classList.remove("print-activity"),{once:true});window.print();}
 function printGovernanceSheet(){document.body.classList.add("print-governance");window.addEventListener("afterprint",()=>document.body.classList.remove("print-governance"),{once:true});window.print();}
 function printMeetingSheet(){document.body.classList.add('print-meeting');window.addEventListener('afterprint',()=>document.body.classList.remove('print-meeting'),{once:true});window.print();}
 function resetData(){if(!confirm('এই ব্রাউজারের সব ডেমো পণ্য, অর্ডার, মজুত ইতিহাস ও প্রকল্প রেকর্ড রিসেট করবেন? আগে ব্যাকআপ নিন।'))return;products=[...base];orders=[];cart=[];stockMoves=[];shops=baseShops.map(x=>({...x}));communityRecords=[];projectTasks=defaultTasks.map(x=>({...x}));try{localStorage.removeItem(TASK_KEY);}catch(e){}saveCommunity();save();renderTasks();renderProducts();renderCart();renderOrders();renderStockAlerts();renderStockManager();renderShops();document.getElementById('adminMsg').textContent='ডেমো ডেটা রিসেট হয়েছে।';updateDataStatus();}
