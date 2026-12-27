@@ -60,6 +60,14 @@ footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:
 
 @media print{body.print-governance header,body.print-governance footer,body.print-governance main>section:not(#governanceSheet){display:none!important}body.print-governance main{padding:0;max-width:none}body.print-governance #governanceSheet{display:block!important;margin:0;border:0}body.print-governance #governanceSheet .card{break-inside:avoid}}
 
+/* Clear, touch-friendly contact actions */
+.contact-grid{align-items:stretch}
+.contact-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.contact-card p{overflow-wrap:anywhere}
+.contact-action{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:auto;padding:9px 14px;border-radius:10px;background:var(--g);color:white;text-decoration:none;font-weight:700}
+.contact-action:hover{background:var(--g2)}
+.contact-action:focus-visible{outline:3px solid #d69e24;outline-offset:3px}
+
 /* Five-branch navigation cards */
 .branch-grid{align-items:stretch}
 .branch-card{display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -493,11 +501,21 @@ button{transition:background-color .18s ease,transform .18s ease}
 <section id="contact" class="panel">
  <h2>যোগাযোগ — হামার বাড়ী আমার ক্লাব</h2>
  <p class="muted">প্রকল্প-সংক্রান্ত সাধারণ যোগাযোগের জন্য নিচের মাধ্যমগুলো ব্যবহার করুন। ব্যক্তিগত পরিচয়পত্র, পাসওয়ার্ড, OTP, ব্যাংক তথ্য বা গোপন নথি ইমেইল/চ্যাটে পাঠাবেন না।</p>
- <div class="grid">
-  <div class="card"><b>📧 প্রকল্পের ইমেইল</b><p><a href="mailto:hamarbariamarclub@gmail.com">hamarbariamarclub@gmail.com</a></p><p class="muted">সাধারণ প্রশ্ন ও লিখিত যোগাযোগ।</p></div>
-  <div class="card"><b>✈️ Telegram</b><p><a href="https://t.me/HABIB9895" target="_blank" rel="noopener noreferrer">@HABIB9895</a></p><p class="muted">প্রকল্পের অনলাইন যোগাযোগ।</p></div>
+ <div class="grid contact-grid">
+  <div class="card contact-card">
+   <b>📧 প্রকল্পের ইমেইল</b>
+   <p><a href="mailto:hamarbariamarclub@gmail.com">hamarbariamarclub@gmail.com</a></p>
+   <p class="muted">সাধারণ প্রশ্ন, প্রস্তাব ও লিখিত যোগাযোগের জন্য।</p>
+   <a class="contact-action" href="mailto:hamarbariamarclub@gmail.com?subject=হামার%20বাড়ী%20আমার%20ক্লাব%20-%20যোগাযোগ">ইমেইল লিখুন</a>
+  </div>
+  <div class="card contact-card">
+   <b>✈️ Telegram</b>
+   <p><a href="https://t.me/HABIB9895" target="_blank" rel="noopener noreferrer">@HABIB9895</a></p>
+   <p class="muted">প্রকল্পের অনলাইন যোগাযোগের মাধ্যম।</p>
+   <a class="contact-action" href="https://t.me/HABIB9895" target="_blank" rel="noopener noreferrer">Telegram খুলুন</a>
+  </div>
  </div>
- <div class="notice">এই ওয়েবসাইটের সদস্যপদ, অর্ডার, অভিযোগ ও পেমেন্ট ফর্মগুলো এখনো ডেমো। কোনো ফর্মে দেওয়া তথ্য স্বয়ংক্রিয়ভাবে প্রকল্পের কাছে জমা হয় না।</div>
+ <div class="notice">এই ওয়েবসাইটের সদস্যপদ, অর্ডার, অভিযোগ ও পেমেন্ট ফর্মগুলো এখনো ডেমো। কোনো ফর্মে দেওয়া তথ্য স্বয়ংক্রিয়ভাবে প্রকল্পের কাছে জমা হয় না। যোগাযোগের সময়ও গোপন বা সংবেদনশীল তথ্য পাঠাবেন না।</div>
 </section>
 
 <section id="changes" class="panel">
