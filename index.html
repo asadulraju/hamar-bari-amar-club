@@ -30,7 +30,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .tagline{font-size:12px;color:var(--muted)}.status{display:inline-block;border-radius:20px;padding:4px 8px;background:#edf2ee;font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
 footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:28px}
-@media(max-width:560px){main{padding:11px}header{position:static}.brand{font-size:20px}.search{flex-direction:column}table{font-size:12px}}
+@media(max-width:560px){
+ main{padding:11px}
+ header{position:static;padding:13px 11px}
+ .brand{font-size:20px}
+ .search{flex-direction:column}
+ table{font-size:12px}
+ /* Mobile navigation: swipe sideways without hiding any destination */
+ nav{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:7px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  max-width:100%;
+  padding:2px 1px 9px;
+  margin-top:10px;
+  white-space:nowrap;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  overscroll-behavior-x:contain;
+ }
+ nav a{flex:0 0 auto;white-space:nowrap}
+ nav:focus-visible{outline:3px solid #d69e24;outline-offset:2px}
+}
 @media print{header nav,button,footer{display:none!important}body{background:white}.panel,.card{break-inside:avoid;border:1px solid #999}main{max-width:none;padding:0}#meetingSheet{border:1px solid #555}}
 @media print{body.print-meeting header,body.print-meeting footer,body.print-meeting main>section:not(#realstart),body.print-meeting #realstart>*:not(#meetingSheet){display:none!important}body.print-meeting main{padding:0;max-width:none}body.print-meeting #realstart{margin:0}body.print-meeting #meetingSheet{display:block!important;border:0;padding:0;margin:0}body.print-meeting #meetingSheet .muted{font-size:11px;color:#333}}
 .print-title{font-size:18px;text-align:center;border-bottom:1px solid #777;padding-bottom:8px}
