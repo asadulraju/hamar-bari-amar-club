@@ -96,7 +96,7 @@ button{transition:background-color .18s ease,transform .18s ease}
 <body>
 <header>
  <div class="top"><div><div class="brand">হামার বাড়ী আমার ক্লাব</div><div class="tag">আগে নিজের এলাকায় কাজ, পরে ধাপে ধাপে সম্প্রসারণ</div></div><span class="pill">কেন্দ্রীয় প্ল্যাটফর্ম — সংস্করণ ২৪</span></div>
- <nav><a href="#home">হোম</a><a href="#project">প্রকল্প কাঠামো</a><a href="#operating-system">নিয়ম ও বাস্তব পরিচালনা</a><a href="#activity-register">কাজের রেজিস্টার</a><a href="#products">পণ্য</a><a href="referral-market.html">রেফারেল মার্কেট</a><a href="#shops">দোকান</a><a href="#accounts">অ্যাকাউন্ট</a><a href="#membership">সদস্যপদ প্রক্রিয়া</a><a href="#orders">অর্ডার</a><a href="#policy">নীতি</a><a href="#stock">মজুত</a><a href="#teesta">তিস্তা ও পরিবেশ</a><a href="#verify">তথ্য যাচাই</a><a href="#community">স্থানীয় সমস্যা</a><a href="#farmers">কৃষক ও উদ্যোক্তা</a><a href="#learning">শিক্ষা ও দক্ষতা</a><a href="#realstart">বাস্তব শুরু</a><a href="#meetingSheet">প্রথম সভার কার্যপত্র</a><a href="#fieldSheet">মাঠকাজের ছক</a><a href="#governanceSheet">প্রাথমিক পরিচালনা নীতিমালা</a><a href="#contact">যোগাযোগ</a><a href="#progress">কাজের অগ্রগতি</a><a href="#changes">পরিবর্তনের ইতিহাস</a><a href="#admin">প্রশাসন</a></nav>
+ <nav><a href="#home">হোম</a><a href="#project">প্রকল্প কাঠামো</a><a href="#operating-system">নিয়ম ও বাস্তব পরিচালনা</a><a href="#activity-register">কাজের রেজিস্টার</a><a href="#work-entry">ফোনে কাজ লিখুন</a><a href="#products">পণ্য</a><a href="referral-market.html">রেফারেল মার্কেট</a><a href="#shops">দোকান</a><a href="#accounts">অ্যাকাউন্ট</a><a href="#membership">সদস্যপদ প্রক্রিয়া</a><a href="#orders">অর্ডার</a><a href="#policy">নীতি</a><a href="#stock">মজুত</a><a href="#teesta">তিস্তা ও পরিবেশ</a><a href="#verify">তথ্য যাচাই</a><a href="#community">স্থানীয় সমস্যা</a><a href="#farmers">কৃষক ও উদ্যোক্তা</a><a href="#learning">শিক্ষা ও দক্ষতা</a><a href="#realstart">বাস্তব শুরু</a><a href="#meetingSheet">প্রথম সভার কার্যপত্র</a><a href="#fieldSheet">মাঠকাজের ছক</a><a href="#governanceSheet">প্রাথমিক পরিচালনা নীতিমালা</a><a href="#contact">যোগাযোগ</a><a href="#progress">কাজের অগ্রগতি</a><a href="#changes">পরিবর্তনের ইতিহাস</a><a href="#admin">প্রশাসন</a></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -200,6 +200,44 @@ button{transition:background-color .18s ease,transform .18s ease}
  </div>
  <div class="row"><button type="button" onclick="printActivityRegister()">রেজিস্টার প্রিন্ট / PDF করুন</button></div>
  <p class="muted">প্রিন্ট সুবিধা না থাকলে একই শিরোনাম খাতায় লিখে ব্যবহার করুন। একটি কপি নথি রক্ষকের কাছে থাকবে; সভায় পর্যালোচনার সময় হালনাগাদ করতে হবে।</p>
+</section>
+
+
+<section id="work-entry" class="panel">
+ <h2>ফোনে কাজ লিখুন ও সংরক্ষণ করুন</h2>
+ <p class="muted">এখানে কাজের বিবরণ লিখে এই ফোনের ব্রাউজারে সংরক্ষণ করতে পারবেন। এটি কেন্দ্রীয় সার্ভারে যায় না এবং অন্য সদস্যরা নিজে থেকে দেখতে পাবেন না।</p>
+ <div class="notice"><b>গোপনীয়তা:</b> এখানে জাতীয় পরিচয়পত্র, ফোন নম্বর, পূর্ণ ঠিকানা, পাসওয়ার্ড বা কৃষকের ব্যক্তিগত তথ্য লিখবেন না। গুরুত্বপূর্ণ তথ্য আলাদা কাগজে রাখুন এবং নিয়মিত ব্যাকআপ ডাউনলোড করুন।</div>
+ <form id="workEntryForm" onsubmit="saveActivityEntry(event)">
+  <input type="hidden" id="workEditId">
+  <div class="formgrid">
+   <label>কোন শাখার কাজ?
+    <select id="workBranch" required>
+     <option value="">শাখা নির্বাচন</option><option>কৃষক সম্প্রসারণ প্রকল্প</option><option>ব্যবসা ও মার্কেট প্লাস</option><option>শিক্ষা ও দক্ষতা উন্নয়ন</option><option>সামাজিক উন্নয়ন</option><option>অন্যান্য সম্প্রসারণ প্রকল্প</option>
+    </select>
+   </label>
+   <label>কাজের শিরোনাম
+    <input id="workTitle" maxlength="120" required placeholder="যেমন: স্থানীয় বাজারদর যাচাই">
+   </label>
+   <label>দায়িত্বের ভূমিকা
+    <input id="workRole" maxlength="80" placeholder="যেমন: শাখা সমন্বয়কারী">
+   </label>
+   <label>অবস্থা
+    <select id="workStatus"><option>প্রস্তাবিত</option><option>যাচাই চলছে</option><option>অনুমোদিত</option><option>চলমান</option><option>সম্পন্ন</option><option>স্থগিত</option></select>
+   </label>
+   <label>সময়সীমা
+    <input id="workDeadline" type="date">
+   </label>
+  </div>
+  <label>ফলাফল / প্রমাণ / পরবর্তী করণীয়
+   <textarea id="workNote" rows="3" maxlength="1000" placeholder="কী পাওয়া গেল, কী বাকি আছে লিখুন"></textarea>
+  </label>
+  <div class="row" style="margin-top:10px"><button type="submit" id="workSaveBtn">কাজ সংরক্ষণ করুন</button><button type="button" class="secondary" onclick="resetActivityEntry()">ফর্ম পরিষ্কার</button></div>
+  <p id="workEntryMsg" class="muted" aria-live="polite"></p>
+ </form>
+ <div class="line"></div>
+ <div class="row between"><h3>সংরক্ষিত কাজের তালিকা</h3><button type="button" class="secondary" onclick="exportActivityEntries()">কাজের তালিকা ডাউনলোড</button></div>
+ <p id="workEntryCount" class="muted">এখনো কোনো কাজ সংরক্ষণ করা হয়নি।</p>
+ <div id="workEntryList"></div>
 </section>
 
 <section id="products">
@@ -805,11 +843,65 @@ function updateDataStatus(){
  const el=document.getElementById('dataStatus');if(!el)return;
  el.textContent='এই ব্রাউজারে সংরক্ষিত ডেমো: '+products.length.toLocaleString('bn-BD')+'টি পণ্য · '+orders.length.toLocaleString('bn-BD')+'টি অর্ডার · '+stockMoves.length.toLocaleString('bn-BD')+'টি মজুত পরিবর্তন · '+communityRecords.length.toLocaleString('bn-BD')+'টি প্রকল্প রেকর্ড।';
 }
+
+const ACTIVITY_ENTRY_KEY='hbac_activity_entries_v1';
+let activityEntries=[];
+function loadActivityEntries(){
+ try{const raw=localStorage.getItem(ACTIVITY_ENTRY_KEY);const parsed=raw?JSON.parse(raw):[];activityEntries=Array.isArray(parsed)?parsed.filter(x=>x&&typeof x==='object'):[];}catch(e){activityEntries=[];}
+ renderActivityEntries();
+}
+function persistActivityEntries(){
+ try{localStorage.setItem(ACTIVITY_ENTRY_KEY,JSON.stringify(activityEntries));return true;}catch(e){return false;}
+}
+function resetActivityEntry(){
+ const form=document.getElementById('workEntryForm');if(form)form.reset();
+ document.getElementById('workEditId').value='';
+ document.getElementById('workSaveBtn').textContent='কাজ সংরক্ষণ করুন';
+ document.getElementById('workEntryMsg').textContent='';
+}
+function saveActivityEntry(e){
+ e.preventDefault();
+ const id=document.getElementById('workEditId').value;
+ const item={id:id||('work-'+Date.now()),branch:document.getElementById('workBranch').value,title:document.getElementById('workTitle').value.trim(),role:document.getElementById('workRole').value.trim(),status:document.getElementById('workStatus').value,deadline:document.getElementById('workDeadline').value,note:document.getElementById('workNote').value.trim(),updatedAt:new Date().toISOString()};
+ if(!item.branch||!item.title){document.getElementById('workEntryMsg').textContent='শাখা ও কাজের শিরোনাম লিখুন।';return;}
+ if(id){const i=activityEntries.findIndex(x=>x.id===id);if(i>=0)activityEntries[i]=item;else activityEntries.unshift(item);}else activityEntries.unshift(item);
+ if(!persistActivityEntries()){document.getElementById('workEntryMsg').textContent='ফোনের ব্রাউজারে জায়গা পাওয়া যায়নি। কিছু পুরোনো তথ্য মুছে আবার চেষ্টা করুন।';return;}
+ resetActivityEntry();document.getElementById('workEntryMsg').textContent='কাজটি এই ফোনের ব্রাউজারে সংরক্ষণ হয়েছে।';renderActivityEntries();
+}
+function editActivityEntry(id){
+ const x=activityEntries.find(v=>v.id===id);if(!x)return;
+ document.getElementById('workEditId').value=x.id;document.getElementById('workBranch').value=x.branch||'';
+ document.getElementById('workTitle').value=x.title||'';document.getElementById('workRole').value=x.role||'';
+ document.getElementById('workStatus').value=x.status||'প্রস্তাবিত';document.getElementById('workDeadline').value=x.deadline||'';
+ document.getElementById('workNote').value=x.note||'';document.getElementById('workSaveBtn').textContent='পরিবর্তন সংরক্ষণ করুন';
+ document.getElementById('workEntryMsg').textContent='তথ্য সম্পাদনার জন্য ফর্মে তোলা হয়েছে।';document.getElementById('work-entry').scrollIntoView({behavior:'smooth'});
+}
+function deleteActivityEntry(id){
+ if(!confirm('এই কাজের রেকর্ডটি মুছে ফেলবেন?'))return;
+ activityEntries=activityEntries.filter(x=>x.id!==id);persistActivityEntries();renderActivityEntries();
+}
+function renderActivityEntries(){
+ const list=document.getElementById('workEntryList');if(!list)return;
+ const count=document.getElementById('workEntryCount');
+ count.textContent='মোট '+activityEntries.length.toLocaleString('bn-BD')+'টি কাজ সংরক্ষিত আছে (শুধু এই ব্রাউজারে)।';
+ if(!activityEntries.length){list.innerHTML='<p class="muted">এখনো কোনো কাজ যোগ করা হয়নি। উপরের ফর্মে প্রথম কাজটি লিখুন।</p>';return;}
+ list.innerHTML=activityEntries.map(x=>'<article class="card" style="margin:9px 0"><div class="row between"><b>'+safe(x.title||'শিরোনাম নেই')+'</b><span class="status">'+safe(x.status||'প্রস্তাবিত')+'</span></div><p class="muted">'+safe(x.branch||'')+' · দায়িত্ব: '+safe(x.role||'উল্লেখ নেই')+' · সময়সীমা: '+safe(x.deadline||'নির্ধারিত নয়')+'</p><p>'+safe(x.note||'কোনো ফলাফল/নোট যোগ হয়নি')+'</p><div class="row"><button type="button" class="secondary" onclick="editActivityEntry(\''+safe(x.id)+'\')">সম্পাদনা</button><button type="button" class="secondary" onclick="deleteActivityEntry(\''+safe(x.id)+'\')">মুছুন</button></div></article>').join('');
+}
+function exportActivityEntries(){
+ if(!activityEntries.length){document.getElementById('workEntryMsg').textContent='ডাউনলোড করার মতো কোনো কাজ নেই।';return;}
+ const headers=['শাখা','কাজ','দায়িত্ব','অবস্থা','সময়সীমা','ফলাফল/পরবর্তী করণীয়','সর্বশেষ পরিবর্তন'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=activityEntries.map(x=>[x.branch,x.title,x.role,x.status,x.deadline,x.note,x.updatedAt].map(q).join(','));
+ const blob=new Blob(['\\uFEFF'+headers.map(q).join(',')+'\\r\\n'+rows.join('\\r\\n')],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hamar-bari-kajer-talika.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ document.getElementById('workEntryMsg').textContent='কাজের তালিকা ডাউনলোডের অনুরোধ করা হয়েছে।';
+}
+
 function printActivityRegister(){document.body.classList.add("print-activity");window.addEventListener("afterprint",()=>document.body.classList.remove("print-activity"),{once:true});window.print();}
 function printGovernanceSheet(){document.body.classList.add("print-governance");window.addEventListener("afterprint",()=>document.body.classList.remove("print-governance"),{once:true});window.print();}
 function printMeetingSheet(){document.body.classList.add('print-meeting');window.addEventListener('afterprint',()=>document.body.classList.remove('print-meeting'),{once:true});window.print();}
 function resetData(){if(!confirm('এই ব্রাউজারের সব ডেমো পণ্য, অর্ডার, মজুত ইতিহাস ও প্রকল্প রেকর্ড রিসেট করবেন? আগে ব্যাকআপ নিন।'))return;products=[...base];orders=[];cart=[];stockMoves=[];shops=baseShops.map(x=>({...x}));communityRecords=[];projectTasks=defaultTasks.map(x=>({...x}));try{localStorage.removeItem(TASK_KEY);}catch(e){}saveCommunity();save();renderTasks();renderProducts();renderCart();renderOrders();renderStockAlerts();renderStockManager();renderShops();document.getElementById('adminMsg').textContent='ডেমো ডেটা রিসেট হয়েছে।';updateDataStatus();}
-load();loadCommunity();loadTasks();renderTasks();renderProducts();renderCart();renderOrders();renderStockAlerts();renderStockManager();renderShops();renderCommunity();renderTasks();updateDataStatus();
+loadActivityEntries();load();loadCommunity();loadTasks();renderTasks();renderProducts();renderCart();renderOrders();renderStockAlerts();renderStockManager();renderShops();renderCommunity();renderTasks();updateDataStatus();
 </script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
