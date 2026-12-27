@@ -37,6 +37,13 @@ footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:
 
 @media print{body.print-governance header,body.print-governance footer,body.print-governance main>section:not(#governanceSheet){display:none!important}body.print-governance main{padding:0;max-width:none}body.print-governance #governanceSheet{display:block!important;margin:0;border:0}body.print-governance #governanceSheet .card{break-inside:avoid}}
 
+/* Five-branch navigation cards */
+.branch-grid{align-items:stretch}
+.branch-card{display:flex;flex-direction:column;gap:7px;min-width:0}
+.branch-card p{margin:0 0 4px}
+.branch-link{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:auto;padding:7px 0;color:var(--g);font-weight:700;font-size:13px;text-decoration:none}
+.branch-link:focus-visible{outline:3px solid #d69e24;outline-offset:3px;border-radius:4px}
+.branch-link:hover{text-decoration:underline}
 /* Modern CSS/UI refinements — progressive enhancement */
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:18px}
@@ -74,12 +81,12 @@ button{transition:background-color .18s ease,transform .18s ease}
  <div class="info"><b>সবার আগে বাংলাদেশ</b><br>মূল উদ্যোগ: <b>হামার বাড়ী আমার ক্লাব</b> — স্থানীয় মানুষের অংশগ্রহণ, স্বচ্ছতা ও কল্যাণকে ভিত্তি করে।</div>
  <h3>কেন্দ্রীয় পরিকল্পনা ও পরিচালনা পরিষদ</h3>
  <p class="muted">কেন্দ্রীয় পর্যায়ে পরিকল্পনা, নীতিমালা, কাজের সমন্বয় ও জবাবদিহি দেখার প্রস্তাবিত কাঠামো। বাস্তবে দায়িত্ব দেওয়ার আগে সদস্যদের সম্মতি ও লিখিত নিয়ম প্রয়োজন।</p>
- <div class="grid">
-  <div class="card"><b>🌾 কৃষক সম্প্রসারণ প্রকল্প</b><p class="muted">কৃষক তালিকা, কৃষি তথ্য, প্রশিক্ষণ ও বাজার-সংযোগ।</p></div>
-  <div class="card"><b>🛒 ব্যবসা ও মার্কেট প্লাস শাখা</b><p class="muted">স্থানীয় পণ্য, দোকান, ক্রেতা-বিক্রেতা সংযোগ ও ন্যায্য বাণিজ্য।</p></div>
-  <div class="card"><b>📚 শিক্ষা ও দক্ষতা উন্নয়ন শাখা</b><p class="muted">ডিজিটাল শিক্ষা, কর্মদক্ষতা, অনুশীলন ও শেখার সুযোগ।</p></div>
-  <div class="card"><b>🤝 সামাজিক উন্নয়ন শাখা</b><p class="muted">স্থানীয় সমস্যা চিহ্নিতকরণ, স্বেচ্ছাসেবা ও জনকল্যাণমূলক উদ্যোগ।</p></div>
-  <div class="card"><b>🌱 অন্যান্য সম্প্রসারণ প্রকল্প</b><p class="muted">এলাকার প্রয়োজন ও সক্ষমতা অনুযায়ী নতুন উদ্যোগ; আগে যাচাই, পরে বাস্তবায়ন।</p></div>
+ <div class="grid branch-grid">
+  <article class="card branch-card"><b>🌾 কৃষক সম্প্রসারণ প্রকল্প</b><p class="muted">কৃষক তালিকা, কৃষি তথ্য, প্রশিক্ষণ ও বাজার-সংযোগ।</p><a class="branch-link" href="#farmers">কৃষক তথ্যকেন্দ্র দেখুন →</a></article>
+  <article class="card branch-card"><b>🛒 ব্যবসা ও মার্কেট প্লাস শাখা</b><p class="muted">স্থানীয় পণ্য, দোকান, ক্রেতা-বিক্রেতা সংযোগ ও ন্যায্য বাণিজ্য।</p><a class="branch-link" href="#products">চাল–ডাল ও পণ্য বিভাগ দেখুন →</a></article>
+  <article class="card branch-card"><b>📚 শিক্ষা ও দক্ষতা উন্নয়ন শাখা</b><p class="muted">ডিজিটাল শিক্ষা, কর্মদক্ষতা, অনুশীলন ও শেখার সুযোগ।</p><a class="branch-link" href="#learning">শেখার বিভাগ দেখুন →</a></article>
+  <article class="card branch-card"><b>🤝 সামাজিক উন্নয়ন শাখা</b><p class="muted">স্থানীয় সমস্যা চিহ্নিতকরণ, স্বেচ্ছাসেবা ও জনকল্যাণমূলক উদ্যোগ।</p><a class="branch-link" href="#community">স্থানীয় সমস্যা বিভাগ দেখুন →</a></article>
+  <article class="card branch-card"><b>🌱 অন্যান্য সম্প্রসারণ প্রকল্প</b><p class="muted">এলাকার প্রয়োজন ও সক্ষমতা অনুযায়ী নতুন উদ্যোগ; আগে যাচাই, পরে বাস্তবায়ন।</p><a class="branch-link" href="#teesta">তিস্তা ও পরিবেশ বিভাগ দেখুন →</a></article>
  </div>
  <p class="notice"><b>পরিচিতি/স্বীকৃতি:</b> “হামার বাড়ীর রুপকার ‘স্যার’” — এই বাক্যটি প্রকল্পের নির্ধারিত স্বীকৃতি-লেখা হিসেবে রাখা হলো; কোনো ব্যক্তির পরিচয় বা অনুমোদন এখানে যাচাই করা হয়নি।</p>
  <h3>প্রকল্পের ডিজিটাল যোগাযোগ</h3>
