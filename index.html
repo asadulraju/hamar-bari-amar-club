@@ -36,6 +36,22 @@ footer{background:#163c31;color:white;text-align:center;padding:22px;margin-top:
 .print-title{font-size:18px;text-align:center;border-bottom:1px solid #777;padding-bottom:8px}
 
 @media print{body.print-governance header,body.print-governance footer,body.print-governance main>section:not(#governanceSheet){display:none!important}body.print-governance main{padding:0;max-width:none}body.print-governance #governanceSheet{display:block!important;margin:0;border:0}body.print-governance #governanceSheet .card{break-inside:avoid}}
+
+/* Modern CSS/UI refinements — progressive enhancement */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:18px}
+h1,h2,h3{ text-wrap:balance }
+nav a,button{min-height:40px}
+button{transition:background-color .18s ease,transform .18s ease}
+.card,.panel{transition:border-color .18s ease,box-shadow .18s ease}
+@media (hover:hover) and (pointer:fine){
+ .card:hover,.panel:hover{border-color:#b9cbbf;box-shadow:0 5px 18px #174b3b12}
+ button:hover{transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
